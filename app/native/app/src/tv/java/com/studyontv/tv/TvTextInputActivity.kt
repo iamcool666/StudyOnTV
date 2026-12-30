@@ -18,6 +18,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
+import com.studyontv.runtime.MathSymbolKeyboard
 import org.json.JSONObject
 
 /**
@@ -84,6 +85,7 @@ class TvTextInputActivity : Activity() {
             setOnEditorActionListener { _, action, _ -> if (action == EditorInfo.IME_ACTION_DONE) { finishWith(true); true } else false }
         }
         root.addView(edit, LinearLayout.LayoutParams(-1, -2).apply { topMargin = (8 * dp).toInt() })
+        if (!passwordMode) MathSymbolKeyboard.attach(this, root, edit, TvUi.dark(this))
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
         fun add(label: String, primary: Boolean = false, action: () -> Unit) =
             TvUi.button(this, label, primary, action).also { button ->
