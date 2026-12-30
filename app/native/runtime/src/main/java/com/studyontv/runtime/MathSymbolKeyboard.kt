@@ -74,7 +74,10 @@ object MathSymbolKeyboard {
             val opening = panel.visibility != android.view.View.VISIBLE
             panel.visibility = if (opening) android.view.View.VISIBLE else android.view.View.GONE
             toggle.text = if (opening) "数学符号  ▴" else "数学符号  ▾"
-            if (opening && panel.childCount > 0) panel.getChildAt(0).requestFocus()
+            if (opening && panel.childCount > 0) {
+                val firstRow = panel.getChildAt(0) as? LinearLayout
+                if (firstRow != null && firstRow.childCount > 0) firstRow.getChildAt(0).requestFocus()
+            }
         }
 
         rows.forEach { symbols ->
