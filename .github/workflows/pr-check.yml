@@ -1,6 +1,7 @@
 name: PR 检查
 
 on:
+  workflow_dispatch:
   push:
     branches: [feature/math-symbol-keyboard]
   pull_request:
