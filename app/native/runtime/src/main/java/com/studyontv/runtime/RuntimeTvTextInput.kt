@@ -269,6 +269,7 @@ object RuntimeTvTextInput {
             }
             edit = input
             root.addView(input, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+            if (!passwordMode) MathSymbolKeyboard.attach(activity, root, input, dark)
 
             val row = LinearLayout(activity).apply {
                 orientation = LinearLayout.HORIZONTAL
